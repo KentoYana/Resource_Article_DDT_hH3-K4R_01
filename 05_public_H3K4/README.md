@@ -25,6 +25,29 @@ starting point for reproducing a browser view.
 The Ferraro et al. accession and sample crosswalk is recorded in
 [`dataset/accessions.tsv`](dataset/accessions.tsv).
 
+## Source references
+
+- Ferraro AR, Ameri AJ, Lu Z, Kamei M, Schmitz RJ, and Lewis ZA. 2021.
+  Chromatin accessibility profiling in *Neurospora crassa* reveals molecular
+  features associated with accessible and inaccessible chromatin.
+  *BMC Genomics* 22:459.
+  [doi:10.1186/s12864-021-07774-0](https://doi.org/10.1186/s12864-021-07774-0) ·
+  [GEO GSE154497](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE154497).
+- Sasaki T, Lynch KL, Mueller CV, Friedman S, Freitag M, and Lewis ZA. 2014.
+  Heterochromatin controls γH2A localization in *Neurospora crassa*.
+  *Eukaryotic Cell* 13:990–1000.
+  [doi:10.1128/EC.00117-14](https://doi.org/10.1128/EC.00117-14) ·
+  [SRA study SRP042169](https://www.ncbi.nlm.nih.gov/sra?term=SRP042169) ·
+  [run SRR1295547](https://www.ncbi.nlm.nih.gov/sra/SRR1295547).
+- Storck WK, Bicocca VT, Rountree MR, Honda S, Ormsby T, and Selker EU. 2020.
+  LSD1 prevents aberrant heterochromatin formation in *Neurospora crassa*.
+  *Nucleic Acids Research* 48:10199–10210.
+  [doi:10.1093/nar/gkaa724](https://doi.org/10.1093/nar/gkaa724) ·
+  [GEO GSE137018](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE137018) ·
+  [run SRR12202381](https://www.ncbi.nlm.nih.gov/sra/SRR12202381).
+- Broad Institute. 2013. *Neurospora crassa* OR74A reference genome assembly NC12.
+  [GenBank GCA_000182925.2](https://www.ncbi.nlm.nih.gov/datasets/genome/GCA_000182925.2/).
+
 ## Raw-read reprocessing workflow
 
 [`scripts/reprocess_selected_h3k4_chipseq.sh`](scripts/reprocess_selected_h3k4_chipseq.sh)
