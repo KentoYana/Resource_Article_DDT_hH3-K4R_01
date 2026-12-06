@@ -6,7 +6,7 @@ needed to inspect and reproduce the analyses reported in the article.
 See [Citation](#citation) for the article and resource citations.
 
 The analyses and the statistical files reproduced in Supplementary File S2 are
-archived in [v1.1.7](https://github.com/KentoYana/Resource_Article_DDT_hH3-K4R_01/releases/tag/v1.1.7). Version 1.1.8 carries the same
+archived in [v1.1.7](https://github.com/KentoYana/Resource_Article_DDT_hH3-K4R_01/releases/tag/v1.1.7). Version 1.1.9 carries the same
 analysis inputs, scripts, and outputs and adds bibliographic references.
 The [H3K4 ChIP-seq README](05_public_H3K4/README.md#source-references) lists the
 dataset citations and accession numbers.
@@ -450,8 +450,8 @@ crassa*. *G3: Genes, Genomes, Genetics*, jkag326.
 
 The citation for the resource release is
 Yanagisawa K, Tomoda Y, Yoshihara R, Hatakeyama S, and Tanaka S. 2026.
-*Resource_Article_DDT_hH3-K4R_01*. Version 1.1.8. GitHub.
-[Release v1.1.8](https://github.com/KentoYana/Resource_Article_DDT_hH3-K4R_01/releases/tag/v1.1.8).
+*Resource_Article_DDT_hH3-K4R_01*. Version 1.1.9. GitHub.
+[Release v1.1.9](https://github.com/KentoYana/Resource_Article_DDT_hH3-K4R_01/releases/tag/v1.1.9).
 
 ## Contact
 
