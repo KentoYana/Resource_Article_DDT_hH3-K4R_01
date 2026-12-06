@@ -1,8 +1,9 @@
 # Public H3K4 ChIP-seq dataset
 
-This directory contains the public wild-type *Neurospora crassa* H3K4
-ChIP-seq datasets selected for locus-level inspection, a raw-read reprocessing
-workflow, and the resulting reporter-locus and repair/DDT-gene summaries.
+This directory records the public wild-type *Neurospora crassa* H3K4
+ChIP-seq accessions used for locus-level inspection and provides a raw-read
+reprocessing workflow and the resulting reporter-locus and repair/DDT-gene
+summaries.
 
 ## Dataset identification
 
@@ -45,6 +46,12 @@ The Ferraro et al. accession and sample crosswalk is recorded in
   [doi:10.1093/nar/gkaa724](https://doi.org/10.1093/nar/gkaa724) ·
   [GEO GSE137018](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE137018) ·
   [run SRR12202381](https://www.ncbi.nlm.nih.gov/sra/SRR12202381).
+- Kamei M, Ameri AJ, Ferraro AR, Bar-Peled Y, Zhao F, Ethridge CL, Lail K,
+  Amirebrahimi M, Lipzen A, Ng V, Grigoriev IV, Schmitz RJ, Liu Y, and Lewis ZA.
+  2021. IMITATION SWITCH is required for normal chromatin structure and gene
+  repression in PRC2 target domains. *PNAS* 118:e2010003118.
+  [doi:10.1073/pnas.2010003118](https://doi.org/10.1073/pnas.2010003118) ·
+  [GEO GSE150758](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE150758).
 - Broad Institute. 2013. *Neurospora crassa* OR74A reference genome assembly NC12.
   [GenBank GCA_000182925.2](https://www.ncbi.nlm.nih.gov/datasets/genome/GCA_000182925.2/).
 
@@ -58,11 +65,12 @@ downloads and uniformly processes five selected wild-type H3K4 ChIP-seq runs:
 - Storck et al. (2020): SRR12202381.
 
 By default, downloaded data and generated outputs remain outside this
-repository in `/Volumes/Garage/Re_analysis/260906_issue69_H3K4`. To inspect the
-workflow without downloading data, run:
+repository in `/Volumes/Garage/Re_analysis/260906_issue69_H3K4`. Set `WORK_ROOT`
+to a writable directory on another machine. To inspect the workflow without
+downloading data, run:
 
 ```sh
-./05_public_H3K4/scripts/reprocess_selected_h3k4_chipseq.sh check
+WORK_ROOT=/path/to/work ./05_public_H3K4/scripts/reprocess_selected_h3k4_chipseq.sh check
 ```
 
 Run `--help` to list the resumable stages. The workflow obtains raw SRA data
@@ -197,7 +205,8 @@ uniformly reprocesses the paired-end raw reads listed in
 [`dataset/nucleosome_accessions.tsv`](dataset/nucleosome_accessions.tsv):
 
 - three wild-type MNase-seq biological replicates and two wild-type total-H3
-  ChIP-seq biological replicates from Kamei et al. (2021), GSE150758; and
+  ChIP-seq biological replicates from [Kamei et al. (2021)](#source-references),
+  [GSE150758](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE150758); and
 - two wild-type ATAC-seq biological replicates from Ferraro et al. (2021),
   GSE154497.
 
@@ -216,10 +225,10 @@ accessibility rather than a direct measurement of nucleosome occupancy. Each
 run is normalized to CPM independently; assays and biological replicates are
 not pooled.
 
-Run the complete resumable workflow with:
+Run the complete resumable workflow with a writable `WORK_ROOT`:
 
 ```sh
-THREADS=6 caffeinate -dimsu \
+THREADS=6 WORK_ROOT=/path/to/work \
   ./05_public_H3K4/scripts/reprocess_selected_nucleosome_occupancy.sh all
 ```
 
@@ -266,14 +275,8 @@ GEO records the Trim Galore version as "version 4.0". This value is reproduced
 as deposited and has not been silently corrected. GEO also does not identify
 which of the two listed aligners was used for each H3K4 sample.
 
-## Publication
+## Additional Ferraro dataset identifiers
 
-Ferraro AR, Ameri AJ, Lu Z, Kamei M, Schmitz RJ, and Lewis ZA (2021).
-"Chromatin accessibility profiling in *Neurospora crassa* reveals molecular
-features associated with accessible and inaccessible chromatin."
-*BMC Genomics* 22:459.
-
-- DOI: [10.1186/s12864-021-07774-0](https://doi.org/10.1186/s12864-021-07774-0)
 - PubMed: [34147068](https://pubmed.ncbi.nlm.nih.gov/34147068/)
 - BioProject: [PRJNA646493](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA646493)
 - SRA study: [SRP272099](https://www.ncbi.nlm.nih.gov/sra/?term=SRP272099)
@@ -297,11 +300,10 @@ features associated with accessible and inaccessible chromatin."
 - A locus-level pattern can support a condition-specific descriptive statement,
   but it cannot by itself establish a direct or indirect causal mechanism.
 
-## Current author interpretation and decision (2026-09-07)
+## Interpretation and scope at the 2026-09-07 analysis checkpoint
 
-- No additional wet-lab experiment will be performed for this issue. The
-  response will use this public-data reanalysis while retaining the limitations
-  stated here.
+- The scope at this checkpoint was the public-data reanalysis, with the
+  limitations stated here.
 - No prior ChIP-seq study of a `pan-2` mutant has been identified in the sources
   examined for this analysis. The chromatin state of the strain background used
   for the mutation assay is unknown. Differences between mutant and wild-type

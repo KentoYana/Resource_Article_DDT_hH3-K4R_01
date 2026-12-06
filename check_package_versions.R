@@ -58,6 +58,16 @@ write.csv(pkg_versions, "package_versions.csv", row.names = FALSE)
 
 bib_file <- "package_citations.bib"
 
+keyed_bibtex <- function(references, prefix) {
+  n <- length(references)
+  entries <- lapply(seq_len(n), function(index) {
+    entry <- references[index]
+    entry$key <- if (n == 1L) prefix else paste0(prefix, ":", index)
+    c(toBibtex(entry), "")
+  })
+  unlist(entries, use.names = FALSE)
+}
+
 con <- file(bib_file, open = "w", encoding = "UTF-8")
 
 writeLines(
@@ -71,8 +81,7 @@ writeLines(
 
 # R itself
 writeLines("% ---- R ----", con)
-writeLines(toBibtex(citation()), con)
-writeLines("", con)
+writeLines(keyed_bibtex(citation(), "R"), con)
 
 # Packages
 for (pkg in packages) {
@@ -80,7 +89,7 @@ for (pkg in packages) {
 
   if (requireNamespace(pkg, quietly = TRUE)) {
     bib <- tryCatch(
-      toBibtex(citation(pkg)),
+      keyed_bibtex(citation(pkg), pkg),
       error = function(e) {
         paste0("% Could not generate BibTeX entry for ", pkg, ": ", e$message)
       }

@@ -86,7 +86,7 @@ controls. All four rows in the *mei-3* set start at 2 × 10^6 conidia/mL.
 All four rows in each remaining set start at 2 × 10^7 conidia/mL.
 
 The photographs and CSV files were already present in v1.1.6. This correspondence
-guide was added later. The guide documents file and strain correspondence; it
+guide was first included in v1.1.7. The guide documents file and strain correspondence; it
 does not change images, quantitative inputs, statistical outputs, or the
 interpretation of the figures. Images, data, and this guide are covered by the
 repository's CC BY 4.0 license.
