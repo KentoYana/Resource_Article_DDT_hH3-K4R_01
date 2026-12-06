@@ -3,18 +3,7 @@
 This repository provides the input data, analysis scripts, and output files
 needed to inspect and reproduce the analyses reported in the article.
 
-## Citation
-
-Yanagisawa K, Tomoda Y, Yoshihara R, Hatakeyama S, and Tanaka S. 2026.
-Histone H3K4 methylation-related chromatin regulation modulates UV-induced
-mutagenic outcomes and RecQ-associated DNA damage tolerance in *Neurospora
-crassa*. *G3: Genes, Genomes, Genetics*, jkag326.
-[doi:10.1093/g3journal/jkag326](https://doi.org/10.1093/g3journal/jkag326).
-
-The citation for the resource release is
-Yanagisawa K, Tomoda Y, Yoshihara R, Hatakeyama S, and Tanaka S. 2026.
-*Resource_Article_DDT_hH3-K4R_01*. Version 1.1.8. GitHub.
-[Release v1.1.8](https://github.com/KentoYana/Resource_Article_DDT_hH3-K4R_01/releases/tag/v1.1.8).
+See [Citation](#citation) for the article and resource citations.
 
 The analyses and the statistical files reproduced in Supplementary File S2 are
 archived in [v1.1.7](https://github.com/KentoYana/Resource_Article_DDT_hH3-K4R_01/releases/tag/v1.1.7). Version 1.1.8 carries the same
@@ -146,7 +135,7 @@ Ratios above one are capped at one. The endpoint adjustment `(x * (n - 1) + 0.5)
 
 #### SpotScanner image analysis
 
-Plate images were quantified using SpotScanner version 7.0.0. The software is available at <https://github.com/KentoYana/spotscanner>.
+Plate images were quantified using [SpotScanner version 7.0.0](https://github.com/KentoYana/SpotScanner/releases/tag/v7.0.0).
 
 Most images were processed in batch mode:
 
@@ -172,8 +161,8 @@ Rscript 04_quantitative_spot_test/script_qSpot_test.R
 
 ### `05_public_H3K4`
 
-This directory contains the public wild-type H3K4me1, H3K4me2, and H3K4me3
-ChIP-seq data selected for locus-level inspection.
+This directory documents the public wild-type H3K4me1, H3K4me2, and H3K4me3
+ChIP-seq datasets and provides reprocessing scripts and locus-level outputs.
 
 Main files:
 
@@ -276,7 +265,10 @@ zsh 99_pan-2_identification/run_clustalo_pan-2_analysis.zsh
 
 ## Requirements
 
-The analyses use R scripts and zsh shell scripts. Software and package versions used for the manuscript are recorded in the supplemental tables and, where applicable, in `package_versions.csv`.
+The analyses use R scripts and zsh shell scripts. The supplemental tables and
+[package version record](package_versions.csv) document the software versions
+used for the article. The R and package references are available in
+[BibTeX format](package_citations.bib).
 
 ### R
 
@@ -310,6 +302,9 @@ install.packages(c("digest", "jsonlite"))
 Most scripts use the `here` package to locate files relative to the repository root.
 Run the commands below from the repository root. The race-tube script resolves
 paths relative to its own location and also supports an unrelated working directory.
+
+Install a working LaTeX distribution and put it on your PATH before running
+workflows that export figures with tikzDevice.
 
 ### EMBOSS
 
@@ -445,12 +440,18 @@ Users redistributing or reusing these files should retain the source attribution
 
 ## Citation
 
-If you use the datasets, analysis scripts, or generated output files from this repository, please cite the associated manuscript:
+Please cite the article and the version of the resource you used.
 
-> Yanagisawa K, Tomoda Y, Yoshihara R, Hatakeyama S, and Tanaka S.
-> **Histone H3K4 methylation-related chromatin regulation modulates UV-induced mutagenic outcomes and RecQ-associated DNA damage tolerance in *Neurospora crassa***
+Yanagisawa K, Tomoda Y, Yoshihara R, Hatakeyama S, and Tanaka S. 2026.
+Histone H3K4 methylation-related chromatin regulation modulates UV-induced
+mutagenic outcomes and RecQ-associated DNA damage tolerance in *Neurospora
+crassa*. *G3: Genes, Genomes, Genetics*, jkag326.
+[doi:10.1093/g3journal/jkag326](https://doi.org/10.1093/g3journal/jkag326).
 
-The journal citation and DOI will be added after publication or preprint release.
+The citation for the resource release is
+Yanagisawa K, Tomoda Y, Yoshihara R, Hatakeyama S, and Tanaka S. 2026.
+*Resource_Article_DDT_hH3-K4R_01*. Version 1.1.8. GitHub.
+[Release v1.1.8](https://github.com/KentoYana/Resource_Article_DDT_hH3-K4R_01/releases/tag/v1.1.8).
 
 ## Contact
 

@@ -4,7 +4,7 @@ This workflow provides the measured distances and descriptive growth curves for
 wild type, hH3-K4R, and set-1 KO. It reproduces the numerical quantities plotted
 in Figure S1e. It performs no hypothesis tests or fitted growth models.
 
-This workflow is an addition after v1.1.6; it is not contained in that release.
+This workflow was first included in v1.1.7.
 
 ## Input and provenance
 

@@ -48,7 +48,11 @@ the documented overlapping-match choice and runs noninteractively. The five
 detected candidates and three selected representative inverted-repeat pairs are
 unchanged.
 
-## Reproduction results
+## Reproduction results at the 2026-09-15 baseline
+
+These results describe commit `41964fb`. The published
+[killing-test workflow](../01_killing_test/script_killing_test.R) uses paired AUC
+tests.
 
 - The killing-test beta-regression estimates, contrasts, and slope comparisons
   reproduced the committed numerical results.
@@ -95,8 +99,8 @@ or statistical results.
 ## Public-boundary check
 
 A tracked-filename scan found no `.RData`, `.Rhistory`, `.DS_Store`, reviewer or
-editor source files, credential files, or obvious secret or token files. A final
-pre-release content and history audit is still required.
+editor source files, credential files, or obvious secret or token files.
+This initial scan checked filenames. The subsequent checks are recorded below.
 
 During integration with the current `main`, a content scan found one
 machine-specific Python executable path in a deposited software-version file.
