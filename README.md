@@ -11,27 +11,19 @@ mutagenic outcomes and RecQ-associated DNA damage tolerance in *Neurospora
 crassa*. *G3: Genes, Genomes, Genetics*, jkag326.
 [doi:10.1093/g3journal/jkag326](https://doi.org/10.1093/g3journal/jkag326).
 
-The citable resource release for the updated documentation and figure artwork is
+The citation for the resource release is
 Yanagisawa K, Tomoda Y, Yoshihara R, Hatakeyama S, and Tanaka S. 2026.
 *Resource_Article_DDT_hH3-K4R_01*. Version 1.1.8. GitHub.
 [Release v1.1.8](https://github.com/KentoYana/Resource_Article_DDT_hH3-K4R_01/releases/tag/v1.1.8).
 
 The analyses and the statistical files reproduced in Supplementary File S2 are
 archived in [v1.1.7](https://github.com/KentoYana/Resource_Article_DDT_hH3-K4R_01/releases/tag/v1.1.7). Version 1.1.8 carries the same
-analysis inputs, scripts, and outputs. It adds source citations and the
-author-provided figure corrections. Dataset citations and accession numbers are
-listed in [the H3K4 ChIP-seq README](05_public_H3K4/README.md#source-references).
+analysis inputs, scripts, and outputs and adds bibliographic references.
+The [H3K4 ChIP-seq README](05_public_H3K4/README.md#source-references) lists the
+dataset citations and accession numbers.
 
 Version v1.1.7 added the race-tube workflow in `07_race_tube`, the original images in
 `08_source_images`, and the qSpot representative-image and strain-ID guide.
-
-### Corrected figure artwork
-
-- [Figure 2 (TIFF, 600 dpi)](https://github.com/KentoYana/Resource_Article_DDT_hH3-K4R_01/releases/download/v1.1.8/jkag326_Figure_2.tif) includes the corrected horizontal-axis unit and increased spacing in the vertical-axis label.
-- [Figure 3 (TIFF, 1200 dpi)](https://github.com/KentoYana/Resource_Article_DDT_hH3-K4R_01/releases/download/v1.1.8/jkag326_Figure_3.tif) uses circles for insertion endpoints and squares for deletion endpoints, with larger headings and labels.
-- [Figure 6 (TIFF, 1200 dpi)](https://github.com/KentoYana/Resource_Article_DDT_hH3-K4R_01/releases/download/v1.1.8/jkag326_Figure_6.tif) identifies wild type and *hH3-K4R* by filled and open triangular arrowheads, respectively.
-
-The TIFFs are the authors' revised artwork for the article cited above.
 
 ## Repository structure
 
