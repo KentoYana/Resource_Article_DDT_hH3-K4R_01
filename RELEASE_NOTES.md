@@ -9,9 +9,11 @@ Resource package for [Yanagisawa et al. (2026), G3, jkag326](https://doi.org/10.
   materials and analyses to the corresponding directories.
 - Software requirements and workflow commands appear before the individual
   analysis descriptions.
+- The editable TikZ plots for Figures 2b and 3 incorporate the proof-stage
+  corrections to units, spacing, marker shapes, and typography.
 
 ## Reproducibility
 
-The analysis inputs, scripts, and outputs match v1.1.9. The 79 CSV and text
+The analysis inputs, scripts, and numerical outputs match v1.1.9. The 79 CSV and text
 files reproduced in Supplementary File S2 match the files archived in v1.1.7
 byte for byte.
