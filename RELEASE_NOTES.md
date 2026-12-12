@@ -1,21 +1,17 @@
-# v1.1.9
+# v1.2
 
 Resource package for [Yanagisawa et al. (2026), G3, jkag326](https://doi.org/10.1093/g3journal/jkag326).
 
-## Changes since v1.1.8
+## Changes since v1.1.9
 
-- The README gives one set of article and resource citations, including the
-  article DOI and the fixed resource version. The documentation also links the
-  exact SpotScanner version and the source papers, datasets, and accessions.
-- The workflow documentation clarifies software requirements, portable working
-  directories, and the scope of the historical validation.
-- The software bibliography includes a unique key for every entry, and the
-  package-citation helper generates those keys.
-- The MIT copyright notice uses the name Kento Yanagisawa.
+- The README places the article and resource citations, data sources, and
+  license information near the beginning. A linked guide connects the article
+  materials and analyses to the corresponding directories.
+- Software requirements and workflow commands appear before the individual
+  analysis descriptions.
 
 ## Reproducibility
 
-The input data, analysis scripts, and numerical outputs match v1.1.7 and v1.1.8
-byte for byte. Supplementary File S2 reproduces 79 statistical files archived
-at v1.1.7. Reproduction instructions and license terms are documented in the
-repository README and individual workflow READMEs.
+The analysis inputs, scripts, and outputs match v1.1.9. The 79 CSV and text
+files reproduced in Supplementary File S2 match the files archived in v1.1.7
+byte for byte.

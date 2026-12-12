@@ -3,34 +3,179 @@
 This repository provides the input data, analysis scripts, and output files
 needed to inspect and reproduce the analyses reported in the article.
 
-See [Citation](#citation) for the article and resource citations.
+## Citation
 
-The analyses and the statistical files reproduced in Supplementary File S2 are
-archived in [v1.1.7](https://github.com/KentoYana/Resource_Article_DDT_hH3-K4R_01/releases/tag/v1.1.7). Version 1.1.9 carries the same
-analysis inputs, scripts, and outputs and adds bibliographic references.
-The [H3K4 ChIP-seq README](05_public_H3K4/README.md#source-references) lists the
-dataset citations and accession numbers.
+Please cite the article and the version of the resource you used.
 
-Version v1.1.7 added the race-tube workflow in `07_race_tube`, the original images in
-`08_source_images`, and the qSpot representative-image and strain-ID guide.
+Yanagisawa K, Tomoda Y, Yoshihara R, Hatakeyama S, and Tanaka S. 2026.
+Histone H3K4 methylation-related chromatin regulation modulates UV-induced
+mutagenic outcomes and RecQ-associated DNA damage tolerance in *Neurospora
+crassa*. *G3: Genes, Genomes, Genetics*, jkag326.
+[doi:10.1093/g3journal/jkag326](https://doi.org/10.1093/g3journal/jkag326).
 
-## Repository structure
+The citation for the resource release is
+Yanagisawa K, Tomoda Y, Yoshihara R, Hatakeyama S, and Tanaka S. 2026.
+*Resource_Article_DDT_hH3-K4R_01*. Version 1.2. GitHub.
+[Release v1.2](https://github.com/KentoYana/Resource_Article_DDT_hH3-K4R_01/releases/tag/v1.2).
 
-```text
-.
-├── 01_killing_test
-├── 02_reversion_assay
-├── 03_seq_analysis
-├── 04_quantitative_spot_test
-├── 05_public_H3K4
-├── 06_hH3_sequence_validation
-├── 07_race_tube
-├── 08_source_images
-├── 91_cross_information
-└── 99_pan-2_identification
+## Data sources and licenses
+
+For the public H3K4 ChIP-seq data, see the [source publications](05_public_H3K4/README.md#source-references) and [Ferraro ChIP-seq accession table](05_public_H3K4/dataset/accessions.tsv).
+
+### License
+
+Material created for this repository uses the following licenses:
+
+- Analysis scripts and shell scripts: MIT License; see [`LICENSE-MIT`](LICENSE-MIT).
+- Original datasets, processed outputs, figure source files, and documentation: Creative Commons Attribution 4.0 International License (CC BY 4.0); see [`LICENSE-CC-BY-4.0`](LICENSE-CC-BY-4.0).
+
+#### Third-party sequence data
+
+The following externally sourced sequence files retain the licensing and attribution conditions of their respective sources:
+
+- `03_seq_analysis/dataset/pan-2_genomic.fasta`
+- `99_pan-2_identification/dataset/pan-2_genomic.fasta`
+
+  These files contain the original `pan-2` genomic sequence obtained from FungiDB, a VEuPathDB resource. This repository includes them for reproducibility but does not relicense them. Reuse remains subject to the applicable FungiDB/VEuPathDB terms, attribution requirements, and any conditions imposed by the original genome-sequence provider.
+
+- `99_pan-2_identification/dataset/PTHR20881.fasta`
+
+  This file contains the PANTHER protein-family sequence dataset for family PTHR20881. PANTHER data and data products use the Creative Commons Attribution 4.0 International License (CC BY 4.0), so this file is redistributed under CC BY 4.0 with attribution to PANTHER. Copyright and other intellectual-property rights remain with the respective rights holder under the PANTHER website terms and conditions.
+
+Users redistributing or reusing these files should retain the source attribution and comply with the current terms of the relevant source database.
+
+## Guide to the data and analyses
+
+| Article material or analysis | Directory |
+| --- | --- |
+| UV killing-test measurements and survival analysis | [`01_killing_test`](01_killing_test/) |
+| UV-induced reversion frequencies | [`02_reversion_assay`](02_reversion_assay/) |
+| Sequence changes in `pan-2` revertants | [`03_seq_analysis`](03_seq_analysis/) |
+| Quantitative spot-test images and measurements · [figure and strain guide](08_source_images/qspot_representatives.md) for Figures 4a and 5a and Table S4 | [`04_quantitative_spot_test`](04_quantitative_spot_test/) |
+| Public H3K4 ChIP-seq accessions, processing scripts, and reporter-locus outputs | [`05_public_H3K4`](05_public_H3K4/) |
+| Supplementary Figure S1 · hH3 sequence validation | [`06_hH3_sequence_validation`](06_hH3_sequence_validation/) |
+| Figure S1e · race-tube measurements | [`07_race_tube`](07_race_tube/) |
+| Figures 1a/b and S1b/d · original spot-assay, PCR and conidial-development images | [`08_source_images`](08_source_images/) |
+| Segregation of `hH3-K4R` in crosses | [`91_cross_information`](91_cross_information/) |
+| `pan-2` identification and sequence alignments | [`99_pan-2_identification`](99_pan-2_identification/) |
+
+## Reproducing the analyses
+
+### Requirements
+
+The analyses use R scripts and zsh shell scripts. The supplemental tables and
+[package version record](package_versions.csv) document the software versions
+used for the article. The R and package references are available in
+[BibTeX format](package_citations.bib).
+
+#### R
+
+The following R packages are required:
+
+```r
+install.packages(c(
+  "tidyverse",
+  "ggfortify",
+  "betareg",
+  "emmeans",
+  "patchwork",
+  "ggh4x",
+  "MASS",
+  "seqinr",
+  "tikzDevice",
+  "here"
+))
 ```
 
-## Contents
+The public H3K4 analysis additionally requires Bioconductor packages:
+
+```r
+if (!requireNamespace("BiocManager", quietly = TRUE)) {
+  install.packages("BiocManager")
+}
+BiocManager::install(c("IRanges", "rtracklayer"))
+install.packages(c("digest", "jsonlite"))
+```
+
+Most scripts use the `here` package to locate files relative to the repository root.
+Run the commands below from the repository root. The race-tube script resolves
+paths relative to its own location and also supports an unrelated working directory.
+
+Install a working LaTeX distribution and put it on your PATH before running
+workflows that export figures with tikzDevice.
+
+#### EMBOSS
+
+The inverted-repeat analysis in `03_seq_analysis` requires EMBOSS `palindrome`.
+
+On macOS with Homebrew:
+
+```sh
+brew install emboss
+```
+
+On Debian/Ubuntu-based systems:
+
+```sh
+sudo apt-get install emboss
+```
+
+Check that the command is available:
+
+```sh
+palindrome -help
+```
+
+#### Clustal Omega
+
+The alignment scripts require Clustal Omega.
+
+On macOS with Homebrew:
+
+```sh
+brew install clustal-omega
+```
+
+On Debian/Ubuntu-based systems:
+
+```sh
+sudo apt-get install clustalo
+```
+
+Check that the command is available:
+
+```sh
+clustalo --version
+```
+
+#### zsh
+
+The shell workflows are written for zsh. On macOS, zsh is included with the operating system. On Linux, install it using the package manager if necessary.
+
+### Running the workflows
+
+After cloning the repository and installing the required software, run these commands from the repository root:
+
+```sh
+Rscript 01_killing_test/script_killing_test.R
+Rscript 02_reversion_assay/script_reversion_frequency_AUC.R
+zsh 03_seq_analysis/run_palindrome_OGW1.zsh
+Rscript 03_seq_analysis/script_rev_seq_analysis.R
+zsh 03_seq_analysis/run_clustalo_B36.zsh
+Rscript 04_quantitative_spot_test/script_qSpot_test.R
+Rscript 06_hH3_sequence_validation/script_hH3_sequence_validation.R
+Rscript --vanilla 07_race_tube/script_race_tube.R
+Rscript 91_cross_information/script_segregation_hH3-K4R.R
+zsh 99_pan-2_identification/run_clustalo_pan-2_analysis.zsh
+```
+
+Each workflow reads from its `dataset/` directory and writes generated files to its `output/` directory.
+For the public H3K4 datasets, see the [raw-read reprocessing workflow](05_public_H3K4/README.md#raw-read-reprocessing-workflow).
+
+The 2026-09-15 G3 revision reproducibility run, including clean-clone results,
+qSpot source correspondence, deterministic-output repairs, and the boundary
+between generated Resource plots and manuscript presentation copies, is
+recorded in [`docs/g3_issue_64_reproducibility_validation.md`](docs/g3_issue_64_reproducibility_validation.md).
 
 ### `01_killing_test`
 
@@ -263,122 +408,7 @@ Run from the repository root:
 zsh 99_pan-2_identification/run_clustalo_pan-2_analysis.zsh
 ```
 
-## Requirements
-
-The analyses use R scripts and zsh shell scripts. The supplemental tables and
-[package version record](package_versions.csv) document the software versions
-used for the article. The R and package references are available in
-[BibTeX format](package_citations.bib).
-
-### R
-
-The following R packages are required:
-
-```r
-install.packages(c(
-  "tidyverse",
-  "ggfortify",
-  "betareg",
-  "emmeans",
-  "patchwork",
-  "ggh4x",
-  "MASS",
-  "seqinr",
-  "tikzDevice",
-  "here"
-))
-```
-
-The public H3K4 analysis additionally requires Bioconductor packages:
-
-```r
-if (!requireNamespace("BiocManager", quietly = TRUE)) {
-  install.packages("BiocManager")
-}
-BiocManager::install(c("IRanges", "rtracklayer"))
-install.packages(c("digest", "jsonlite"))
-```
-
-Most scripts use the `here` package to locate files relative to the repository root.
-Run the commands below from the repository root. The race-tube script resolves
-paths relative to its own location and also supports an unrelated working directory.
-
-Install a working LaTeX distribution and put it on your PATH before running
-workflows that export figures with tikzDevice.
-
-### EMBOSS
-
-The inverted-repeat analysis in `03_seq_analysis` requires EMBOSS `palindrome`.
-
-On macOS with Homebrew:
-
-```sh
-brew install emboss
-```
-
-On Debian/Ubuntu-based systems:
-
-```sh
-sudo apt-get install emboss
-```
-
-Check that the command is available:
-
-```sh
-palindrome -help
-```
-
-### Clustal Omega
-
-The alignment scripts require Clustal Omega.
-
-On macOS with Homebrew:
-
-```sh
-brew install clustal-omega
-```
-
-On Debian/Ubuntu-based systems:
-
-```sh
-sudo apt-get install clustalo
-```
-
-Check that the command is available:
-
-```sh
-clustalo --version
-```
-
-### zsh
-
-The shell workflows are written for zsh. On macOS, zsh is included with the operating system. On Linux, install it using the package manager if necessary.
-
-## Reproducing the analyses
-
-After cloning the repository and installing the required software, run these commands from the repository root:
-
-```sh
-Rscript 01_killing_test/script_killing_test.R
-Rscript 02_reversion_assay/script_reversion_frequency_AUC.R
-zsh 03_seq_analysis/run_palindrome_OGW1.zsh
-Rscript 03_seq_analysis/script_rev_seq_analysis.R
-zsh 03_seq_analysis/run_clustalo_B36.zsh
-Rscript 04_quantitative_spot_test/script_qSpot_test.R
-Rscript 06_hH3_sequence_validation/script_hH3_sequence_validation.R
-Rscript --vanilla 07_race_tube/script_race_tube.R
-Rscript 91_cross_information/script_segregation_hH3-K4R.R
-zsh 99_pan-2_identification/run_clustalo_pan-2_analysis.zsh
-```
-
-Each workflow reads from its `dataset/` directory and writes generated files to its `output/` directory.
-
-The 2026-09-15 G3 revision reproducibility run, including clean-clone results,
-qSpot source correspondence, deterministic-output repairs, and the boundary
-between generated Resource plots and manuscript presentation copies, is
-recorded in [`docs/g3_issue_64_reproducibility_validation.md`](docs/g3_issue_64_reproducibility_validation.md).
-
-## Output files
+### Output files
 
 The `output/` directories contain processed tables, statistical summaries, model outputs, sequence-analysis products, and figure sources.
 
@@ -390,7 +420,7 @@ Common output file types include:
 - `.fasta`: sequence files generated during sequence analysis.
 - `.aln`: Clustal-format alignment files.
 
-## Notes on TikZ figure files
+### Notes on TikZ figure files
 
 Some plots are exported as TikZ/PGFPlots `.tex` files using the R package `tikzDevice`.
 
@@ -402,7 +432,7 @@ The killing-test script assigns compact-letter groups from Holm-adjusted AUC com
 
 Some presentation details require manual correction after regeneration. `tikzDevice` emits an oversized outer drawing region, can place endpoint group letters too close together, and does not preserve all gene-name italics. The corrected details include bounding boxes, clip regions, unit typography, overlapping letter coordinates, and gene-name typography.
 
-## Repository hygiene
+### Repository hygiene
 
 Files specific to a local operating system or interactive R session are not required for reproducibility and are excluded through `.gitignore`. Examples include:
 
@@ -415,43 +445,6 @@ Files specific to a local operating system or interactive R session are not requ
 - local cache and environment files
 
 The published repository should remain free of these files.
-
-## License
-
-Material created for this repository uses the following licenses:
-
-- Analysis scripts and shell scripts: MIT License; see `LICENSE-MIT`.
-- Original datasets, processed outputs, figure source files, and documentation: Creative Commons Attribution 4.0 International License (CC BY 4.0); see `LICENSE-CC-BY-4.0`.
-
-### Third-party sequence data
-
-The following externally sourced sequence files retain the licensing and attribution conditions of their respective sources:
-
-- `03_seq_analysis/dataset/pan-2_genomic.fasta`
-- `99_pan-2_identification/dataset/pan-2_genomic.fasta`
-
-  These files contain the original `pan-2` genomic sequence obtained from FungiDB, a VEuPathDB resource. This repository includes them for reproducibility but does not relicense them. Reuse remains subject to the applicable FungiDB/VEuPathDB terms, attribution requirements, and any conditions imposed by the original genome-sequence provider.
-
-- `99_pan-2_identification/dataset/PTHR20881.fasta`
-
-  This file contains the PANTHER protein-family sequence dataset for family PTHR20881. PANTHER data and data products use the Creative Commons Attribution 4.0 International License (CC BY 4.0), so this file is redistributed under CC BY 4.0 with attribution to PANTHER. Copyright and other intellectual-property rights remain with the respective rights holder under the PANTHER website terms and conditions.
-
-Users redistributing or reusing these files should retain the source attribution and comply with the current terms of the relevant source database.
-
-## Citation
-
-Please cite the article and the version of the resource you used.
-
-Yanagisawa K, Tomoda Y, Yoshihara R, Hatakeyama S, and Tanaka S. 2026.
-Histone H3K4 methylation-related chromatin regulation modulates UV-induced
-mutagenic outcomes and RecQ-associated DNA damage tolerance in *Neurospora
-crassa*. *G3: Genes, Genomes, Genetics*, jkag326.
-[doi:10.1093/g3journal/jkag326](https://doi.org/10.1093/g3journal/jkag326).
-
-The citation for the resource release is
-Yanagisawa K, Tomoda Y, Yoshihara R, Hatakeyama S, and Tanaka S. 2026.
-*Resource_Article_DDT_hH3-K4R_01*. Version 1.1.9. GitHub.
-[Release v1.1.9](https://github.com/KentoYana/Resource_Article_DDT_hH3-K4R_01/releases/tag/v1.1.9).
 
 ## Contact
 
