@@ -416,15 +416,15 @@ Common output file types include:
 
 - `.csv`: processed data, summary tables, model outputs, and pairwise comparison results.
 - `.txt`: human-readable summaries of model fits, statistical tests, and sequence-tool output.
-- `.tex`: TikZ/PGFPlots figure source files.
+- `.tex`: TikZ figure source files.
 - `.fasta`: sequence files generated during sequence analysis.
 - `.aln`: Clustal-format alignment files.
 
 ### Notes on TikZ figure files
 
-Some plots are exported as TikZ/PGFPlots `.tex` files using the R package `tikzDevice`.
+All data plots in this repository are available as editable TikZ (`.tex`) sources. The Sanger chromatograms are written directly as TikZ by an R script. The other plots are exported using `tikzDevice`.
 
-These files are editable figure sources. Axis labels, legend labels, panel labels, text placement, and other presentation-level details may be adjusted directly in the generated TeX source before inclusion in the manuscript or figure-assembly workflow.
+Axis labels, legend labels, panel labels, text placement, and other presentation-level details may be adjusted directly in the generated TeX source before inclusion in the manuscript or figure-assembly workflow.
 
 Rerunning an analysis script may overwrite manual TeX-level edits. Keep a separate copy of edited TeX files or reapply the edits after regeneration.
 
