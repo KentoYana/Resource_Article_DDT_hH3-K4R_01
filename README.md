@@ -448,7 +448,5 @@ The published repository should remain free of these files.
 
 ## Contact
 
-For questions about the datasets, scripts, or generated outputs, please contact the corresponding author of the associated manuscript or submit an issue through this GitHub repository.
-
 - GitHub: [KentoYana](https://github.com/KentoYana)
 - ORCID: [Kento Yanagisawa](https://orcid.org/0009-0004-7481-1364)
