@@ -11,6 +11,8 @@ Resource package for [Yanagisawa et al. (2026), G3, jkag326](https://doi.org/10.
   analysis descriptions.
 - The editable TikZ plots for Figures 2b and 3 incorporate the proof-stage
   corrections to units, spacing, marker shapes, and typography.
+- The six qSpot TikZ plots in Figures 4 and 5 match the proof replacements,
+  including the repositioned AUC grouping letters.
 
 ## Reproducibility
 
